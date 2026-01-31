@@ -1,0 +1,47 @@
+<nav id="sidebar">
+    <div class="nav-container">
+    <span class="nav-label">Tactical Search</span>
+    <div style="padding: 0 10px 15px 5px;">
+        <input type="text" id="site-search" placeholder="Search Intel..." onkeyup="executeSearch()" 
+               style="border-color: var(--accent-cyan); font-size: 0.8rem; margin-bottom: 0;">
+        <div id="search-results-dropdown" style="display:none; position:absolute; background: var(--panel-dark); border: 1px solid var(--accent-cyan); width: 80%; z-index: 1001; box-shadow: var(--glow);">
+            </div>
+    </div>
+
+    <span class="nav-label">Terminal</span>
+    </div>
+    <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    <div class="sidebar-header"><h1>Steel Dominion</h1></div>
+    <div class="nav-container">
+        <span class="nav-label">Terminal</span>
+        <a href="index.html" class="nav-item" id="nav-home">Homepage</a>
+        <a href="updates.html" class="nav-item" id="nav-updates">Patch Notes & Updates</a>
+
+        <span class="nav-label">Meridian Union</span>
+        <a href="meridian-1.html" class="nav-item" id="nav-m1"><div class="flag" style="background:blue"></div>Vanguard Core</a>
+        <a href="meridian-2.html" class="nav-item" id="nav-m2"><div class="flag" style="background:blue"></div>Aegis Shield</a>
+        <a href="meridian-3.html" class="nav-item" id="nav-m3"><div class="flag" style="background:blue"></div>Exodus Fleet</a>
+
+        <span class="nav-label">New Soviet Republic</span>
+        <a href="soviet-1.html" class="nav-item" id="nav-s1"><div class="flag" style="background:red"></div>Iron Guard</a>
+        <a href="soviet-2.html" class="nav-item" id="nav-s2"><div class="flag" style="background:red"></div>Tesla Division</a>
+        <a href="soviet-3.html" class="nav-item" id="nav-s3"><div class="flag" style="background:red"></div>Siege Battalion</a>
+
+        <span class="nav-label">Winter Cross Alliance</span>
+        <a href="winter-1.html" class="nav-item" id="nav-w1"><div class="flag" style="background:white"></div>Frost-Bite</a>
+        <a href="winter-2.html" class="nav-item" id="nav-w2"><div class="flag" style="background:white"></div>Northern Star</a>
+        <a href="winter-3.html" class="nav-item" id="nav-w3"><div class="flag" style="background:white"></div>Glacier Core</a>
+    </div>
+    <div class="socials-footer">
+        <a href="https://discord.gg/invite" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/3670/3670157.png" alt="Discord"></a>
+        <a href="https://youtube.com/channel" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube"></a>
+        <a href="https://twitter.com/user" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"></a>
+    </div>
+</nav>
+
+<script>
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('retracted');
+        document.querySelector('main').classList.toggle('expanded');
+    }
+</script>

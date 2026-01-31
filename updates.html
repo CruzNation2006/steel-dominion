@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="search-data.js"></script>
+    <meta charset="UTF-8">
+    <title>Steel Dominion | Updates</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav id="sidebar">
+    <div class="sidebar-header">
+        <h1>STEEL DOMINION</h1>
+    </div>
+    
+    <div class="nav-container">
+        <span class="nav-label">Terminal</span>
+        <a href="index.html" class="nav-item" id="nav-index">Homepage</a>
+        <a href="discussion.html" class="nav-item" id="nav-discussion">Discussion</a>
+        <a href="updates.html" class="nav-item" id="nav-updates">Updates & Patch Notes</a>
+
+        <span class="nav-label">Meridian Union</span>
+        <a href="euro.html" class="nav-item" id="nav-euro"><div class="flag" style="background:blue"></div>European Union</a>
+        <a href="nato.html" class="nav-item" id="nav-nato"><div class="flag" style="background:blue"></div>NATO</a>
+        <a href="indopac.html" class="nav-item" id="nav-indopac"><div class="flag" style="background:blue"></div>Indo-Pacific Union</a>
+
+        <span class="nav-label">New Soviet Republic</span>
+        <a href="russ.html" class="nav-item" id="nav-russ"><div class="flag" style="background:red"></div>Russia</a>
+        <a href="china.html" class="nav-item" id="nav-china"><div class="flag" style="background:red"></div>Republic of China</a>
+        <a href="nkorea.html" class="nav-item" id="nav-nkorea"><div class="flag" style="background:red"></div>North Korea</a>
+    </div>
+
+    <div class="socials-footer">
+        <a href="https://discord.gg/9VK9XbQCST" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/3670/3670157.png" alt="Discord"></a>
+        <a href="https://youtube.com/@projectsteeldominion?si=USWSe5v2rDmrO2_A" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube"></a>
+        <a href="https://x.com/CruzNation2006?s=20" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"></a>
+    </div>
+</nav>
+    <script>document.getElementById('nav-updates').classList.add('active');</script>
+
+    <main>
+        <h2>Engineering Log: Status Updates</h2>
+
+        <div class="content-card" style="border: 1px dashed var(--accent-cyan);">
+            <h3>Developer Console: Deploy Update</h3>
+            <input type="text" id="up-title" placeholder="Update Title">
+            <select id="up-type">
+                <option value="wrench">🔧 Change Log (Blue Wrench)</option>
+                <option value="gear">⚙️ System Update (Blue Gear)</option>
+            </select>
+            <textarea id="up-body" rows="4" placeholder="Detail the changes..."></textarea>
+            <button class="btn-cyan" onclick="deployUpdate()">Deploy Log</button>
+        </div>
+
+        <div id="update-feed"></div>
+    </main>
+
+    <script>
+        function deployUpdate() {
+            const title = document.getElementById('up-title').value;
+            const type = document.getElementById('up-type').value;
+            const body = document.getElementById('up-body').value;
+            const icon = type === 'wrench' ? '🔧' : '⚙️';
+            const id = "post-" + Date.now();
+
+            if(!title || !body) return alert("Logs must have a title and body.");
+
+            const post = `
+                <div class="update-post" id="${id}">
+                    <button class="delete-btn" onclick="document.getElementById('${id}').remove()">DELETE</button>
+                    <h3><span class="icon-blue">${icon}</span> ${title}</h3>
+                    <p style="white-space: pre-line;">${body}</p>
+                </div>`;
+            
+            document.getElementById('update-feed').insertAdjacentHTML('afterbegin', post);
+            document.getElementById('up-title').value = "";
+            document.getElementById('up-body').value = "";
+        }
+    </script>
+</body>
+</html>
